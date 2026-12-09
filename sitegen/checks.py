@@ -46,7 +46,7 @@ def _keys_missing_in_every_file(
         for key in sorted(set(key_names(template.text)) - every_key):
             yield f"{template.path}: '{key}' is missing in every language file"
     for key in sorted(set(SWITCHER_KEYS) - every_key):
-        yield f"{_files_with_any(language_files)}: missing key '{key}', which the language switcher needs"
+        yield f"{_all_file_paths(language_files)}: missing key '{key}', which the language switcher needs"
 
 
 def _reference_errors(language_files: LanguageFiles) -> Iterator[str]:
@@ -95,5 +95,5 @@ def _files_with(language_files: LanguageFiles, key: str) -> str:
     )
 
 
-def _files_with_any(language_files: LanguageFiles) -> str:
+def _all_file_paths(language_files: LanguageFiles) -> str:
     return ", ".join(language_file.path for language_file in language_files.values())

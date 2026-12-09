@@ -6,14 +6,14 @@ from sitegen.disk import changed_pages, page_file, read_sources, stray_pages, wr
 from sitegen.model import BuildError, Site
 from sitegen.site import build_site
 
-COMMANDS = ([], ["--check"])
+ACCEPTED_ARGUMENTS = ([], ["--check"])
 USAGE = """usage: python3 build.py [--check]
   python3 build.py           write the pages
   python3 build.py --check   exit 1 if the committed pages differ from what the sources produce"""
 
 
 def main(root: Path, arguments: Sequence[str]) -> int:
-    if list(arguments) not in COMMANDS:
+    if list(arguments) not in ACCEPTED_ARGUMENTS:
         print(USAGE, file=sys.stderr)
         return 2
     try:
