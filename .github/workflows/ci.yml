@@ -30,7 +30,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit, contract, house-rules and layering tests
         run: |
-          python3 --version
+          echo "::notice title=Python::$(python3 --version)"
           python3 -m unittest discover -s tests
       - name: The committed pages are what the sources produce
         run: python3 build.py --check
