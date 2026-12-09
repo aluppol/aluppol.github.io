@@ -198,6 +198,7 @@ h2 {
 .prose { max-width: 42rem; }
 .prose p { margin: 0 0 1.1rem; }
 .prose p:last-child { margin-bottom: 0; }
+.prose p a { text-decoration: underline; text-underline-offset: 0.15em; }
 
 .stack {
   display: flex;
