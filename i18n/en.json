@@ -141,30 +141,30 @@
     },
     "sign_in": {
       "heading": "When you sign in",
-      "p1": "**Continue as guest** uses one shared demo account. Nothing about you is collected beyond the sign-in record described below.",
+      "p1": "**Continue as guest** uses one shared demo account. Nothing about you is collected beyond the sign-in record and the server logs described below.",
       "p2": "**Register** creates your own account on the sign-in server (auth.luppol.com) from what you type: your e-mail address, first and last name, and a password, which is stored only as a salted hash. The account opens after you confirm your e-mail address with the link sent to it.",
-      "p3": "**Sign in with Google or GitHub** creates the same kind of account from what that provider sends: your name, your e-mail address, your user name there and an ID the provider gives you for this site. Your provider's access tokens are not kept, and nothing else from your account is stored — no contacts, posts, photos or friends. The account is created only if the provider confirms that your e-mail address is verified.",
+      "p3": "**Sign in with Google or GitHub** creates the same kind of account from what that provider sends: your name, your e-mail address, your user name there and your account's ID at that provider. Your provider's tokens are not stored with your account; the sign-in server keeps them only with your sign-in session, which ends within 10 hours, and a nightly backup made while you are signed in holds a copy. Nothing else from your account is stored — no contacts, posts, photos or friends. The account is created only if the provider confirms that your e-mail address is verified.",
       "p4": "If you later sign in with a second provider that has the same e-mail address, you can add it to the same account after signing in once the way you did before; an account is never joined on the e-mail address alone.",
-      "p5": "If you add a **passkey**, the sign-in server keeps its public key and name; your fingerprint or face never leaves your device.",
+      "p5": "If you add a **passkey**, the sign-in server keeps its public key, its ID, its name, the type of authenticator when your browser reports it, a use counter and the date it was added; your fingerprint or face never leaves your device.",
       "p6": "The account is used only to let you into the apps and to e-mail you about it (confirming your address, resetting your password). No newsletters."
     },
     "retention": {
       "heading": "What is kept, and for how long",
-      "p1": "**Your account** (e-mail address, name, password hash or your user name and ID at the provider, passkey public keys, creation time): kept until you ask for it to be deleted. Sign-ups whose e-mail address is never confirmed are deleted after 48 hours. Accounts nobody has used for a long time may be removed to free space.",
-      "p2": "**What you create with your own account** (plans, short links, family trees, photos): kept with your account. **What is created with the shared guest account** is wiped every night at 04:15 US Central time. NanoLink's request queue keeps a copy of each request to create a short link for up to 7 days: the address to shorten and, with your own account, your e-mail address.",
-      "p3": "**Sign-in records** (time, IP address, which account and which provider): kept 90 days to protect the service from password guessing and abuse.",
-      "p4": "**Server logs** (time, IP address, address requested): kept in size-capped logs that delete their oldest entries as new ones arrive. IP addresses that attack the server, for example by guessing passwords or scanning for weaknesses, are shared with the CrowdSec community blocklist.",
-      "p5": "**E-mails** (address confirmation, password reset) are delivered by Resend (resend.com), which receives your e-mail address and the message only to deliver it.",
+      "p1": "**Your account** (e-mail address, name, password hashes or your user name and ID at the provider, passkeys, roles, creation time): kept until you ask for it to be deleted. Sign-ups whose e-mail address is never confirmed are deleted after 48 hours. Accounts are not removed because they are unused.",
+      "p2": "**What you create with your own account** (plans, short links, family trees, photos): kept until you ask for it to be deleted. **What is created with the shared guest account** is wiped every night at 04:15 US Central time; the nightly backups, made before that, keep copies. NanoLink's request queue keeps a copy of each request to create a short link for up to 7 days: the address to shorten and, with your own account, your e-mail address.",
+      "p3": "**Sign-in records** (time, IP address, which account, which app and which provider; also sign-ups, e-mail confirmations, password resets and profile changes; for a failed attempt, the name typed): kept 90 days in the sign-in server's database and until they rotate out of its size-capped log, to protect the service from password guessing and abuse. Copies stay in the encrypted backups, which have no fixed deletion date.",
+      "p4": "**Server logs** (time, IP address, the address requested and your browser's request details except cookies and passwords; for a signed-in member, the e-mail address): kept in size-capped logs that delete their oldest entries as new ones arrive, the web server's also after 90 days. Logs are not backed up. IP addresses that attack the server, for example by guessing passwords or scanning for weaknesses, are shared with the CrowdSec community blocklist.",
+      "p5": "**E-mails** (address confirmation, password reset, an admin's invitation) are delivered by Resend (resend.com), which receives your e-mail address and the message to deliver them and keeps them in its logs for 30 days.",
       "p6": "**Encrypted backups** of the sign-in server and of the apps' databases are made every night, for disaster recovery only, and are kept without a fixed deletion date. If one is ever restored, every deletion you asked for is applied again.",
       "p7": "**Cookies**: only the cookies that sign you in and keep you signed in; a sign-in lasts at most 10 hours. Family Tree's API documentation page also sets one security cookie, csrftoken. No tracking, no analytics, no advertising."
     },
     "sharing": {
       "heading": "What is not done",
-      "p1": "Your data is not sold, shared, used for advertising or profiling, or sent to anyone except as described above. The server runs at OVHcloud in Hillsboro, Oregon, USA; the encrypted backups are stored at Backblaze B2 in the USA; e-mails are delivered by Resend in the USA."
+      "p1": "Your data is not sold, shared, used for advertising or profiling, or sent to anyone except as described above. The server runs at OVHcloud in Hillsboro, Oregon, USA; the encrypted backups are stored at Backblaze B2 in the USA; e-mails are delivered by Resend, a US service that keeps its e-mail logs in the USA."
     },
     "delete": {
       "heading": "Deleting your data",
-      "p1": "To have your account and everything you created in the apps deleted, e-mail [{{site.email}}](mailto:{{site.email}}) from your account's address, or name the provider you used; it is deleted within 7 days and you get a reply when it is done.",
+      "p1": "To have your account and everything you created in the apps deleted, e-mail [{{site.email}}](mailto:{{site.email}}) from your account's address, or name the provider you used; your sign-in account is deleted by hand within 7 days and you get a reply when it is done. What you created in the apps is deleted by hand as well. Copies in the encrypted backups are not deleted; they have no fixed deletion date.",
       "p2": "You can also remove this site's access at any time in your Google or GitHub account settings."
     },
     "terms": {
