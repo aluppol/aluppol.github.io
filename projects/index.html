@@ -46,29 +46,29 @@
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/life_balance">Life Balance</a></h3>
-          <p>A planner built on the idea that projects should hang off long-term values, not the other way round. Spring Boot over Postgres, Docker Compose for the stack, tests and coverage on every push.</p>
-          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">Java 21 · Spring Boot · Postgres · Gradle</span></div>
+          <p>A weekly planner built on the idea that goals and weeks should hang off long-term values and life roles, not the other way round. Spring Boot over Postgres with a React front end, Clean Architecture enforced by Gradle modules and ArchUnit, Docker Compose for the stack, tests and coverage gates in CI.</p>
+          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">Java 21 · Spring Boot · Postgres · React · Gradle</span></div>
           <div class="card-links"><a href="https://lifebalance.luppol.com/">Live demo</a> <a href="https://github.com/aluppol/life_balance">Source</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/nanolink">Nanolink</a></h3>
-          <p>A URL shortener split into the two services the job actually has: a FastAPI service that owns creation and management, and a Fastify service that does nothing but redirect quickly. MongoDB in between, both containerised.</p>
-          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">FastAPI · Fastify · MongoDB · Docker</span></div>
+          <p>A URL shortener split along the jobs it actually has: a FastAPI gateway that queues the links users create on NATS JetStream, a batch worker that writes them to MongoDB, and a Fastify service that only answers short links, with Valkey as its cache. Nine non-root, read-only containers; sign-in through Keycloak. Links made in the shared demo show a confirmation page before they leave the site.</p>
+          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">FastAPI · Fastify · MongoDB · NATS · Valkey · Docker</span></div>
           <div class="card-links"><a href="https://nanolink.luppol.com/">Live demo</a> <a href="https://github.com/aluppol/nanolink">Source</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/family-tree">Family Tree</a></h3>
-          <p>A genealogy application for keeping a large extended family straight — React and Vite on the front, a Django API and Postgres behind it.</p>
-          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">React · Vite · Django · Postgres</span></div>
+          <p>A genealogy application for keeping a large extended family straight: a 3D time tower of the whole family, dates the way genealogy writes them (“about 1765”, “between 1801 and 1805”), GEDCOM import and export with round-trip tests, and an interface in English, Russian and Serbian. React and Vite on the front, a Django API and Postgres behind it.</p>
+          <div class="meta"><span class="pill pill-live">Live</span><span class="tech">React · Vite · three.js · Django · Postgres</span></div>
           <div class="card-links"><a href="https://familytree.luppol.com/">Live demo</a> <a href="https://github.com/aluppol/family-tree">Source</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/img_to_speech">Img to Speech</a></h3>
-          <p>Turns scanned pages into an audiobook: text recognition over the images, then speech synthesis over the text. Python, with the model work done locally rather than through an API.</p>
-          <div class="meta"><span class="pill pill-code">Code</span><span class="tech">Python · Transformers · OCR · TTS</span></div>
+          <p>Turns the PDF of a scanned book into structured text: Tesseract OCR over the page images, then a fine-tuned BERT classifier that sorts the text blocks into ten layout classes. The models run locally rather than through an API. A text-to-speech stage is written but not yet wired into the pipeline.</p>
+          <div class="meta"><span class="pill pill-code">Code</span><span class="tech">Python · PyTorch · Transformers · Tesseract OCR</span></div>
           <div class="card-links"><a href="https://github.com/aluppol/img_to_speech">Source</a></div>
         </article>
 
@@ -83,7 +83,7 @@
 
         <article class="card">
           <h3><a href="/crazy-fingers/">Crazy Fingers</a></h3>
-          <p>A typing trainer for a new keyboard. Real text to type against, live tracking of where you are, and nothing else in the way.</p>
+          <p>A typing trainer for a new keyboard. Real text to type against, live tracking of where you are, and nothing else in the way. Needs a physical keyboard.</p>
           <div class="meta"><span class="pill pill-live">Live</span><span class="tech">Angular · TypeScript</span></div>
           <div class="card-links"><a href="/crazy-fingers/">Open app</a> <a href="https://github.com/aluppol/crazy-fingers">Source</a></div>
         </article>
@@ -99,14 +99,14 @@
 
         <article class="card">
           <h3><a href="/resume-v0/dist/">First résumé site</a></h3>
-          <p>The site I built at the end of a front-end course in 2021, hand-written and hand-animated. Kept as it was — it is where this started.</p>
+          <p>The site I built at the end of a front-end course in 2020, hand-written and hand-animated. Kept as it was then: what it says about me is of that time. It is where this started.</p>
           <div class="meta"><span class="pill pill-live">Live</span><span class="tech">HTML · SASS · Gulp</span></div>
           <div class="card-links"><a href="/resume-v0/dist/">Open site</a> <a href="https://github.com/aluppol/resume-v0">Source</a></div>
         </article>
 
         <article class="card">
           <h3><a href="/beetroot/index/">Front-end coursework</a></h3>
-          <p>Every exercise from the Beetroot Academy front-end course, indexed lesson by lesson — layout, grid, animation, forms, AJAX, and two exams.</p>
+          <p>Every exercise from the Beetroot Academy front-end course, indexed lesson by lesson — layout, grid, animation, forms, AJAX, and three exams.</p>
           <div class="meta"><span class="pill pill-live">Live</span><span class="tech">HTML · CSS · JavaScript</span></div>
           <div class="card-links"><a href="/beetroot/index/">Open index</a> <a href="https://github.com/aluppol/beetroot">Source</a></div>
         </article>

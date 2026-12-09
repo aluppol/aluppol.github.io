@@ -35,7 +35,7 @@
   <div class="hero">
     <div class="wrap">
       <h1>Privacy</h1>
-      <p class="lede">What the apps at lifebalance.luppol.com, nanolink.luppol.com and familytree.luppol.com keep about you, for how long, and how to have it deleted. Last updated 1 November 2026.</p>
+      <p class="lede">What the apps at lifebalance.luppol.com, nanolink.luppol.com and familytree.luppol.com keep about you, for how long, and how to have it deleted. Last updated 9 December 2026.</p>
     </div>
   </div>
 
@@ -54,7 +54,7 @@
       <div class="prose">
         <p><strong>Continue as guest</strong> uses one shared demo account. Nothing about you is collected beyond the sign-in record described below.</p>
         <p><strong>Register</strong> creates your own account on the sign-in server (auth.luppol.com) from what you type: your e-mail address, first and last name, and a password, which is stored only as a salted hash. The account opens after you confirm your e-mail address with the link sent to it.</p>
-        <p><strong>Sign in with Google or GitHub</strong> creates the same kind of account from what that provider sends: your name, your e-mail address, your user name there and an ID the provider gives you for this site. Your provider's access tokens are not kept, and nothing else from your account is stored — no contacts, posts, photos or friends. With GitHub you confirm your e-mail address by a link first.</p>
+        <p><strong>Sign in with Google or GitHub</strong> creates the same kind of account from what that provider sends: your name, your e-mail address, your user name there and an ID the provider gives you for this site. Your provider's access tokens are not kept, and nothing else from your account is stored — no contacts, posts, photos or friends. The account is created only if the provider confirms that your e-mail address is verified.</p>
         <p>If you later sign in with a second provider that has the same e-mail address, you can add it to the same account after signing in once the way you did before; an account is never joined on the e-mail address alone.</p>
         <p>If you add a <strong>passkey</strong>, the sign-in server keeps its public key and name; your fingerprint or face never leaves your device.</p>
         <p>The account is used only to let you into the apps and to e-mail you about it (confirming your address, resetting your password). No newsletters.</p>
@@ -67,12 +67,12 @@
       <h2>What is kept, and for how long</h2>
       <div class="prose">
         <p><strong>Your account</strong> (e-mail address, name, password hash or your user name and ID at the provider, passkey public keys, creation time): kept until you ask for it to be deleted. Sign-ups whose e-mail address is never confirmed are deleted after 48 hours. Accounts nobody has used for a long time may be removed to free space.</p>
-        <p><strong>What you create with your own account</strong> (plans, short links, family trees, photos): kept with your account. <strong>What is created with the shared guest account</strong> is wiped every night at 04:15 US Central time.</p>
+        <p><strong>What you create with your own account</strong> (plans, short links, family trees, photos): kept with your account. <strong>What is created with the shared guest account</strong> is wiped every night at 04:15 US Central time. NanoLink's request queue keeps a copy of each request to create a short link for up to 7 days: the address to shorten and, with your own account, your e-mail address.</p>
         <p><strong>Sign-in records</strong> (time, IP address, which account and which provider): kept 90 days to protect the service from password guessing and abuse.</p>
         <p><strong>Server logs</strong> (time, IP address, address requested): kept in size-capped logs that delete their oldest entries as new ones arrive. IP addresses that attack the server, for example by guessing passwords or scanning for weaknesses, are shared with the CrowdSec community blocklist.</p>
         <p><strong>E-mails</strong> (address confirmation, password reset) are delivered by Resend (resend.com), which receives your e-mail address and the message only to deliver it.</p>
-        <p><strong>Encrypted backups</strong> of the sign-in server and of the apps' databases are made every night, for disaster recovery only. If one is ever restored, every deletion you asked for is applied again.</p>
-        <p><strong>Cookies</strong>: only the session cookies that keep you signed in. No tracking, no analytics, no advertising.</p>
+        <p><strong>Encrypted backups</strong> of the sign-in server and of the apps' databases are made every night, for disaster recovery only, and are kept without a fixed deletion date. If one is ever restored, every deletion you asked for is applied again.</p>
+        <p><strong>Cookies</strong>: only the cookies that sign you in and keep you signed in; a sign-in lasts at most 10 hours. Family Tree's API documentation page also sets one security cookie, csrftoken. No tracking, no analytics, no advertising.</p>
       </div>
     </div>
   </section>

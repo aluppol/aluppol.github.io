@@ -46,29 +46,29 @@
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/life_balance">Life Balance</a></h3>
-          <p>Планировщик, построенный на идее, что проекты должны исходить из долгосрочных ценностей, а не наоборот. Spring Boot поверх Postgres, Docker Compose для всего стека, тесты и покрытие при каждом push.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">Java 21 · Spring Boot · Postgres · Gradle</span></div>
+          <p>Недельный планировщик, построенный на идее, что цели и недели должны исходить из долгосрочных ценностей и жизненных ролей, а не наоборот. Spring Boot поверх Postgres с фронтендом на React, Clean Architecture, закреплённая модулями Gradle и ArchUnit, Docker Compose для всего стека, тесты и пороги покрытия в CI.</p>
+          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">Java 21 · Spring Boot · Postgres · React · Gradle</span></div>
           <div class="card-links"><a href="https://lifebalance.luppol.com/?lang=ru">Демо</a> <a href="https://github.com/aluppol/life_balance">Исходный код</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/nanolink">Nanolink</a></h3>
-          <p>Сокращатель ссылок, разделённый на два сервиса — ровно по двум задачам, которые у него на самом деле есть: FastAPI-сервис отвечает за создание ссылок и управление ими, а Fastify-сервис только быстро перенаправляет. Между ними MongoDB, оба сервиса в контейнерах.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">FastAPI · Fastify · MongoDB · Docker</span></div>
+          <p>Сокращатель ссылок, разделённый по задачам, которые у него на самом деле есть: FastAPI-шлюз ставит ссылки, которые создают пользователи, в очередь NATS JetStream, пакетный обработчик записывает их в MongoDB, а Fastify-сервис только обслуживает переходы по коротким ссылкам, с Valkey в качестве кеша. Девять контейнеров без прав root, с файловой системой только для чтения; вход через Keycloak. Ссылки, созданные в общем демо, перед переходом на внешний сайт показывают страницу подтверждения.</p>
+          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">FastAPI · Fastify · MongoDB · NATS · Valkey · Docker</span></div>
           <div class="card-links"><a href="https://nanolink.luppol.com/?lang=ru">Демо</a> <a href="https://github.com/aluppol/nanolink">Исходный код</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/family-tree">Family Tree</a></h3>
-          <p>Генеалогическое приложение, чтобы не запутаться в большой родне: React и Vite на фронтенде, за ними API на Django и Postgres.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">React · Vite · Django · Postgres</span></div>
+          <p>Генеалогическое приложение, чтобы не запутаться в большой родне: 3D-башня времени всей семьи, даты так, как их пишут в генеалогии («около 1765 года», «между 1801 и 1805 годами»), импорт и экспорт GEDCOM с тестами round-trip и интерфейс на английском, русском и сербском. React и Vite на фронтенде, за ними API на Django и Postgres.</p>
+          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">React · Vite · three.js · Django · Postgres</span></div>
           <div class="card-links"><a href="https://familytree.luppol.com/?lang=ru">Демо</a> <a href="https://github.com/aluppol/family-tree">Исходный код</a></div>
         </article>
 
         <article class="card">
           <h3><a href="https://github.com/aluppol/img_to_speech">Img to Speech</a></h3>
-          <p>Превращает отсканированные страницы в аудиокнигу: распознавание текста на изображениях, затем синтез речи по тексту. Python, модели работают локально, а не через API.</p>
-          <div class="meta"><span class="pill pill-code">Код</span><span class="tech">Python · Transformers · OCR · TTS</span></div>
+          <p>Превращает PDF отсканированной книги в структурированный текст: распознавание через Tesseract OCR по изображениям страниц, затем дообученный классификатор на BERT раскладывает блоки текста по десяти классам вёрстки. Модели работают локально, а не через API. Этап синтеза речи написан, но пока не подключён к конвейеру.</p>
+          <div class="meta"><span class="pill pill-code">Код</span><span class="tech">Python · PyTorch · Transformers · Tesseract OCR</span></div>
           <div class="card-links"><a href="https://github.com/aluppol/img_to_speech">Исходный код</a></div>
         </article>
 
@@ -83,7 +83,7 @@
 
         <article class="card">
           <h3><a href="/crazy-fingers/">Crazy Fingers</a></h3>
-          <p>Клавиатурный тренажёр для новой клавиатуры. Настоящий текст для набора, отслеживание позиции в реальном времени — и больше ничего лишнего.</p>
+          <p>Клавиатурный тренажёр для новой клавиатуры. Настоящий текст для набора, отслеживание позиции в реальном времени — и больше ничего лишнего. Нужна физическая клавиатура.</p>
           <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">Angular · TypeScript</span></div>
           <div class="card-links"><a href="/crazy-fingers/">Открыть приложение</a> <a href="https://github.com/aluppol/crazy-fingers">Исходный код</a></div>
         </article>
@@ -99,14 +99,14 @@
 
         <article class="card">
           <h3><a href="/resume-v0/dist/">Первый сайт-резюме</a></h3>
-          <p>Сайт, который я сделал в конце курса по фронтенду в 2021 году: свёрстан и анимирован вручную. Оставлен как был — с него всё началось.</p>
+          <p>Сайт, который я сделал в конце курса по фронтенду в 2020 году: свёрстан и анимирован вручную. Оставлен таким, каким был тогда: всё, что на нём сказано обо мне, относится к тому времени. С него всё началось.</p>
           <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">HTML · SASS · Gulp</span></div>
           <div class="card-links"><a href="/resume-v0/dist/">Открыть сайт</a> <a href="https://github.com/aluppol/resume-v0">Исходный код</a></div>
         </article>
 
         <article class="card">
           <h3><a href="/beetroot/index/">Учебные работы по фронтенду</a></h3>
-          <p>Все упражнения курса фронтенда в Beetroot Academy с оглавлением по урокам: вёрстка, сетки, анимация, формы, AJAX и два экзамена.</p>
+          <p>Все упражнения курса фронтенда в Beetroot Academy с оглавлением по урокам: вёрстка, сетки, анимация, формы, AJAX и три экзамена.</p>
           <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">HTML · CSS · JavaScript</span></div>
           <div class="card-links"><a href="/beetroot/index/">Открыть оглавление</a> <a href="https://github.com/aluppol/beetroot">Исходный код</a></div>
         </article>
