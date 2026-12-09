@@ -31,6 +31,11 @@
       "open_app": "Open app",
       "open_site": "Open site",
       "open_index": "Open index"
+    },
+    "a11y": {
+      "skip": "Skip to content",
+      "main_nav": "Main",
+      "footer_nav": "Footer"
     }
   },
   "home": {
@@ -171,5 +176,11 @@
       "heading": "Terms of use",
       "p1": "The apps are free and provided as they are, with no promise of availability or that your data will be kept: keep your own copy of anything important. The guest account is shared and wiped every night, so put nothing personal into it. Attacking the service, creating accounts in bulk, or using it — short links included — for spam, phishing or anything unlawful ends your access and removes what you created."
     }
+  },
+  "notfound": {
+    "title": "Page not found — {{site.brand}}",
+    "heading": "Page not found",
+    "text": "There is no page at this address.",
+    "home": "Go to the home page"
   }
 }
