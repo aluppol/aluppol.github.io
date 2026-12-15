@@ -2,7 +2,7 @@
 
 The site is in English and Russian. Every visible text lives in one file per language:
 
-- `en.json`: English, the default, served at the site root (`/`, `/projects/`, `/privacy/`)
+- `en.json`: English, the default, served at the site root (`/`, `/nanolink/`, `/family-tree/`, `/life-balance/`, `/platform/`, `/privacy/`)
 - `ru.json`: Russian, served under `/ru/`
 
 The page layouts are the templates in `../src/` (one per page). A template shows a text by its key: `{{home.hero.title}}` is `"home" → "hero" → "title"` in the JSON files.
@@ -10,7 +10,7 @@ The page layouts are the templates in `../src/` (one per page). A template shows
 ## Change a text
 
 1. Edit the value in the JSON file of that language (keep the keys identical in both files).
-2. In the repository root run `python3 build.py`. It rewrites `index.html`, `projects/`, `privacy/` and `ru/…`.
+2. In the repository root run `python3 build.py`. It rewrites every generated page, the ones under `ru/` too.
 3. Commit the JSON together with the generated HTML. GitHub Pages serves the HTML as it is.
 
 `python3 build.py --check` fails if the committed HTML is not what the sources produce; run it before pushing (the CI workflow runs it on every push too). If a key is missing in any language, the build stops, names the file and the key and writes nothing.
@@ -26,7 +26,7 @@ Both commands exit with 0 when they succeed, with 1 when the build refuses the s
 
 ## Add a text or a page
 
-Add the key to both files and use `{{key}}` in the template. A new page is a new `src/<name>.html`, served at `/<name>/` and `/ru/<name>/`; a template whose name starts with `_` is not a page; `src/404.html` is the page GitHub Pages shows for a missing address, written to `/404.html` and `/ru/404.html`, without alternates and outside `sitemap.xml`. Links to this site's pages are written `{{@prefix}}/projects/` so that they stay in the reader's language; links to the live demos end in `{{@demo}}`, which adds `?lang=ru`; `{{@lang}}` is the code of the page's language. A text may use these three; `{{@url}}` (the page's own absolute address), `{{@origin}}` (the site's), `{{@alternates}}` and `{{@switcher}}` are for the templates only.
+Add the key to both files and use `{{key}}` in the template. A new page is a new `src/<name>.html`, served at `/<name>/` and `/ru/<name>/`; a template whose name starts with `_` is not a page; `src/404.html` is the page GitHub Pages shows for a missing address, written to `/404.html` and `/ru/404.html`, without alternates and outside `sitemap.xml`. Links to this site's pages are written `{{@prefix}}/nanolink/` so that they stay in the reader's language; links to the live demos end in `{{@demo}}`, which adds `?lang=ru`; `{{@lang}}` is the code of the page's language. A text may use these three; `{{@url}}` (the page's own absolute address), `{{@origin}}` (the site's), `{{@alternates}}` and `{{@switcher}}` are for the templates only.
 
 ## Rules
 

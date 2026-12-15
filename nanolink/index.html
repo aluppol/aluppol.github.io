@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NanoLink — Albert Luppol</title>
+<meta name="description" content="A URL shortener built as a small distributed system: what was chosen, what it buys and what it costs.">
+<meta property="og:title" content="NanoLink — Albert Luppol">
+<meta property="og:description" content="A URL shortener built as a small distributed system: what was chosen, what it buys and what it costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albert.luppol.com/nanolink/">
+<meta property="og:image" content="https://albert.luppol.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://albert.luppol.com/nanolink/">
+<link rel="alternate" hreflang="en" href="https://albert.luppol.com/nanolink/">
+<link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/nanolink/">
+<link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/nanolink/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="wide">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">Albert Luppol</a>
+    <nav aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/#work">Work</a>
+      <a href="https://github.com/aluppol">GitHub</a>
+      <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="/nanolink/" hreflang="en" lang="en" title="English" aria-current="true"><svg class="flag" viewBox="0 0 39 26" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h39v26H0z"/><path fill="#b22234" d="M0 0h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0z"/><path fill="#3c3b6e" d="M0 0h19.76v14H0z"/><defs><path id="flag-us-s" fill="#fff" d="M0-.8l.47 1.447-1.231-.894h1.522l-1.231.894z"/><g id="flag-us-r6"><use href="#flag-us-s" x="1.647"/><use href="#flag-us-s" x="4.94"/><use href="#flag-us-s" x="8.233"/><use href="#flag-us-s" x="11.527"/><use href="#flag-us-s" x="14.82"/><use href="#flag-us-s" x="18.113"/></g><g id="flag-us-r5"><use href="#flag-us-s" x="3.293"/><use href="#flag-us-s" x="6.587"/><use href="#flag-us-s" x="9.88"/><use href="#flag-us-s" x="13.173"/><use href="#flag-us-s" x="16.467"/></g></defs><use href="#flag-us-r6" y="1.4"/><use href="#flag-us-r5" y="2.8"/><use href="#flag-us-r6" y="4.2"/><use href="#flag-us-r5" y="5.6"/><use href="#flag-us-r6" y="7"/><use href="#flag-us-r5" y="8.4"/><use href="#flag-us-r6" y="9.8"/><use href="#flag-us-r5" y="11.2"/><use href="#flag-us-r6" y="12.6"/></svg><span class="visually-hidden">English</span></a>
+      <a href="/ru/nanolink/" hreflang="ru" lang="ru" title="Русский"><svg class="flag" viewBox="0 0 9 6" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h9v2H0z"/><path fill="#0039a6" d="M0 2h9v2H0z"/><path fill="#d52b1e" d="M0 4h9v2H0z"/></svg><span class="visually-hidden">Русский</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>NanoLink</h1>
+      <p class="lede">A URL shortener built as a small distributed system inside 1.25 GB of memory. Creating a link goes through a queue; following one takes its own short path.</p>
+      <div class="project-links"><a class="btn btn-primary" href="https://nanolink.luppol.com/">Demo as a guest</a> <a href="https://github.com/aluppol/nanolink">Code</a> <a href="/#projects">All projects</a></div>
+    </div>
+  </div>
+
+  <section id="picture">
+    <div class="wrap">
+      <div class="figure figure-large">
+        <svg class="diagram" viewBox="0 0 640 402" role="img" aria-label="Creating a link goes from the browser to the gateway, a queue, a worker and MongoDB. Following a link goes to the redirect service, which reads the cache first and MongoDB when the cache misses or is down.">
+          <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z"/></marker></defs>
+          <text class="path-name" x="20" y="36">Create a link</text>
+          <g><rect x="20" y="52" width="132" height="54" rx="8"/><text x="86" y="85">Browser</text></g>
+          <g class="key-node"><rect x="196" y="52" width="132" height="54" rx="8"/><text x="262" y="75">Gateway</text><text class="note" x="262" y="94">FastAPI</text></g>
+          <g><rect x="372" y="52" width="132" height="54" rx="8"/><text x="438" y="75">Queue</text><text class="note" x="438" y="94">NATS JetStream</text></g>
+          <g class="key-node"><rect x="372" y="162" width="132" height="54" rx="8"/><text x="438" y="185">Worker</text><text class="note" x="438" y="204">batches of 100</text></g>
+          <text class="path-name" x="20" y="292">Follow a link</text>
+          <g><rect x="20" y="308" width="132" height="54" rx="8"/><text x="86" y="341">Visitor</text></g>
+          <g class="key-node"><rect x="196" y="308" width="132" height="54" rx="8"/><text x="262" y="331">Redirect</text><text class="note" x="262" y="350">Fastify</text></g>
+          <g><rect x="372" y="308" width="132" height="54" rx="8"/><text x="438" y="331">Cache</text><text class="note" x="438" y="350">Valkey</text></g>
+          <g><rect x="524" y="222" width="100" height="60" rx="8"/><text x="574" y="258">MongoDB</text></g>
+          <text class="note" x="390" y="244">miss, or the cache is down</text>
+          <path d="M152 79H192" marker-end="url(#arrow)"/>
+          <path d="M328 79H368" marker-end="url(#arrow)"/>
+          <path d="M438 106V158" marker-end="url(#arrow)"/>
+          <path d="M504 189H574V218" marker-end="url(#arrow)"/>
+          <path d="M152 335H192" marker-end="url(#arrow)"/>
+          <path d="M328 335H368" marker-end="url(#arrow)"/>
+          <path d="M262 308V254H520" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <h2>Three decisions and their price</h2>
+      <div class="decisions">
+        <div>
+          <h3>A queue in front of link creation</h3>
+          <p><strong>Buys:</strong> the API answers as soon as the task is stored, a worker writes links in batches of up to 100, and a repeated delivery never creates a second link.</p>
+          <p><strong>Costs:</strong> a worker and a notifier beside the gateway, and a new link is listed only after the worker has written it.</p>
+        </div>
+        <div>
+          <h3>A separate service for clicks, with a cache</h3>
+          <p><strong>Buys:</strong> a click never touches the queue, and when the cache is slow or down the service reads the database directly.</p>
+          <p><strong>Costs:</strong> after a change, an old target can live for up to 5 minutes.</p>
+        </div>
+        <div>
+          <h3>Only an administrator’s links redirect straight</h3>
+          <p><strong>Buys:</strong> nobody can use the public demo to hide a phishing address behind this domain.</p>
+          <p><strong>Costs:</strong> every other link asks first: one more click for the visitor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2>How it is proved</h2>
+      <div class="proof">
+        <p><strong>51 + 14</strong> unit and integration tests of the backend, the latter on real MongoDB, NATS and Valkey</p>
+        <p><strong>21 + 16</strong> contract tests of the redirect service and of the interface</p>
+        <p><strong>12</strong> HTTP checks against the whole production stack, started in CI</p>
+        <p><strong>1.5 ms</strong> median answer of a redirect on one connection, measured on a laptop in September 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="missing">
+    <div class="wrap">
+      <h2>What is not there</h2>
+      <div class="prose"><p>Every stateful service is a single node, tracing is left out to stay inside the memory budget, and the interface is in English only.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Albert Luppol</span>
+  <nav aria-label="Footer">
+    <a href="/#projects">Projects</a>
+    <a href="https://github.com/aluppol">GitHub</a>
+    <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</footer>
+
+</body>
+</html>

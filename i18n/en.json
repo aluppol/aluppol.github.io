@@ -10,27 +10,26 @@
     "nav": {
       "home": "Home",
       "projects": "Projects",
+      "work": "Work",
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "privacy": "Privacy"
     },
     "project": {
-      "life_balance": "Life Balance",
-      "crazy_fingers": "Crazy Fingers",
-      "nanolink": "Nanolink",
+      "nanolink": "NanoLink",
       "family_tree": "Family Tree",
+      "life_balance": "Life Balance",
+      "platform": "The platform under them",
+      "crazy_fingers": "Crazy Fingers",
       "img_to_speech": "Img to Speech"
     },
-    "pill": {
-      "live": "Live",
-      "code": "Code"
-    },
     "link": {
-      "demo": "Live demo",
-      "source": "Source",
+      "demo": "Demo as a guest",
+      "built": "How it is built",
+      "source": "Code",
       "open_app": "Open app",
-      "open_site": "Open site",
-      "open_index": "Open index"
+      "workflows": "Release workflows",
+      "all_projects": "All projects"
     },
     "a11y": {
       "skip": "Skip to content",
@@ -43,9 +42,32 @@
     "description": "Autonomy Scientist and Software Engineer at Fusion Anesthesia Solutions. MSCS in Machine Learning at Georgia Tech. Python, PyTorch, FastAPI.",
     "hero": {
       "title": "Autonomy Scientist,\nSoftware Engineer.",
-      "lede": "I build the data platform at Fusion Anesthesia Solutions and study machine learning at Georgia Tech (MSCS). Event-driven intake, per-source parsers, rules that open and close their own work. Python · PyTorch · FastAPI.",
-      "see_projects": "See the projects",
-      "get_in_touch": "Get in touch"
+      "lede": "I build the data platform at Fusion Anesthesia Solutions and study machine learning at Georgia Tech (MSCS). Event-driven intake, per-source parsers, rules that open and close their own work. Python · PyTorch · FastAPI."
+    },
+    "projects": {
+      "heading": "Projects",
+      "nanolink": {
+        "proves": "A distributed system in 1.25 GB of memory",
+        "text": "A URL shortener built as a small distributed system: a FastAPI gateway queues each link a user creates on NATS JetStream, a batch worker writes them to MongoDB, and a separate Fastify service answers the short links.",
+        "tech": "FastAPI · Fastify · MongoDB · NATS · Valkey"
+      },
+      "family_tree": {
+        "proves": "A whole product, from the 3D view to the rules of kinship",
+        "text": "A genealogy application for keeping a large extended family straight: a 3D time tower of the whole family, dates the way genealogy writes them, and an interface in English, Russian and Serbian.",
+        "tech": "React · three.js · Django · Postgres",
+        "picture": "The time tower: the Romanov family in 3D, one ring per half century"
+      },
+      "life_balance": {
+        "proves": "Clean architecture that the build enforces",
+        "text": "A planner that organises goals and weekly plans around long-term values and life roles instead of a to-do list. Layers are separate Gradle modules, ArchUnit guards them, and tests and coverage gates run in CI.",
+        "tech": "Java 21 · Spring Boot · Postgres · React",
+        "picture": "The week view: the big rocks first, with check-offs"
+      },
+      "platform": {
+        "proves": "One sign-in, releases and backups on one server",
+        "text": "Life Balance, NanoLink and Family Tree run on one rented server and share one sign-in. Every app sits behind its own gateway, a release travels from GitHub to the server without anyone signing in to it, and backups are tested by restoring them.",
+        "tech": "Caddy · Keycloak · oauth2-proxy · Docker · GitHub Actions"
+      }
     },
     "about": {
       "heading": "What I do",
@@ -66,20 +88,10 @@
       "mongodb": "MongoDB",
       "docker": "Docker"
     },
-    "selected": {
-      "heading": "Selected work",
-      "life_balance": {
-        "text": "A planner that organises goals and weekly plans around long-term values and life roles instead of a to-do list. Spring Boot service over Postgres, containerised, with tests and coverage run by CI.",
-        "tech": "Java 21 · Spring Boot · Postgres"
-      },
-      "crazy_fingers": {
-        "text": "A typing trainer for getting comfortable with a new keyboard — real text, live accuracy, no account and no ceremony. Runs entirely in the browser. Needs a physical keyboard.",
-        "tech": "Angular · TypeScript"
-      },
-      "nanolink": {
-        "text": "A URL shortener built as a small distributed system: a FastAPI gateway queues each link a user creates on NATS JetStream, a batch worker writes them to MongoDB, and a separate Fastify service answers the short links.",
-        "tech": "FastAPI · Fastify · MongoDB · NATS"
-      }
+    "also": {
+      "heading": "Also here",
+      "crazy_fingers": "A typing trainer for a new keyboard. Opens at once, no account. Needs a physical keyboard.",
+      "img_to_speech": "In progress: turns the PDF of a scanned book into structured text. The speech stage is written but not yet wired in."
     },
     "contact": {
       "heading": "Contact",
@@ -89,49 +101,200 @@
   "projects": {
     "title": "Projects — Albert Luppol",
     "description": "Things Albert Luppol has built: services, apps and experiments, with source and live demos where they exist.",
-    "hero": {
-      "title": "Projects",
-      "lede": "Things I have built, with the source and — where the project is something you can open rather than run — a live version."
+    "moved": "The projects are on the [home page]({{@prefix}}/#projects)."
+  },
+  "project": {
+    "decisions": "Three decisions and their price",
+    "buys": "Buys:",
+    "costs": "Costs:",
+    "proof": "How it is proved",
+    "missing": "What is not there"
+  },
+  "nanolink": {
+    "title": "NanoLink — Albert Luppol",
+    "description": "A URL shortener built as a small distributed system: what was chosen, what it buys and what it costs.",
+    "lede": "A URL shortener built as a small distributed system inside 1.25 GB of memory. Creating a link goes through a queue; following one takes its own short path.",
+    "diagram": {
+      "label": "Creating a link goes from the browser to the gateway, a queue, a worker and MongoDB. Following a link goes to the redirect service, which reads the cache first and MongoDB when the cache misses or is down.",
+      "create": "Create a link",
+      "follow": "Follow a link",
+      "browser": "Browser",
+      "visitor": "Visitor",
+      "gateway": "Gateway",
+      "queue": "Queue",
+      "worker": "Worker",
+      "batches": "batches of 100",
+      "redirect": "Redirect",
+      "cache": "Cache",
+      "miss": "miss, or the cache is down"
     },
-    "services": {
-      "heading": "Services & platforms",
-      "life_balance": {
-        "text": "A weekly planner built on the idea that goals and weeks should hang off long-term values and life roles, not the other way round. Spring Boot over Postgres with a React front end, Clean Architecture enforced by Gradle modules and ArchUnit, Docker Compose for the stack, tests and coverage gates in CI.",
-        "tech": "Java 21 · Spring Boot · Postgres · React · Gradle"
+    "decision": {
+      "1": {
+        "title": "A queue in front of link creation",
+        "buys": "the API answers as soon as the task is stored, a worker writes links in batches of up to 100, and a repeated delivery never creates a second link.",
+        "costs": "a worker and a notifier beside the gateway, and a new link is listed only after the worker has written it."
       },
-      "nanolink": {
-        "text": "A URL shortener split along the jobs it actually has: a FastAPI gateway that queues the links users create on NATS JetStream, a batch worker that writes them to MongoDB, and a Fastify service that only answers short links, with Valkey as its cache. Nine non-root, read-only containers; sign-in through Keycloak. Links made in the shared demo show a confirmation page before they leave the site.",
-        "tech": "FastAPI · Fastify · MongoDB · NATS · Valkey · Docker"
+      "2": {
+        "title": "A separate service for clicks, with a cache",
+        "buys": "a click never touches the queue, and when the cache is slow or down the service reads the database directly.",
+        "costs": "after a change, an old target can live for up to 5 minutes."
       },
-      "family_tree": {
-        "text": "A genealogy application for keeping a large extended family straight: a 3D time tower of the whole family, dates the way genealogy writes them (“about 1765”, “between 1801 and 1805”), GEDCOM import and export with round-trip tests, and an interface in English, Russian and Serbian. React and Vite on the front, a Django API and Postgres behind it.",
-        "tech": "React · Vite · three.js · Django · Postgres"
-      },
-      "img_to_speech": {
-        "text": "Turns the PDF of a scanned book into structured text: Tesseract OCR over the page images, then a fine-tuned BERT classifier that sorts the text blocks into ten layout classes. The models run locally rather than through an API. A text-to-speech stage is written but not yet wired into the pipeline.",
-        "tech": "Python · PyTorch · Transformers · Tesseract OCR"
+      "3": {
+        "title": "Only an administrator’s links redirect straight",
+        "buys": "nobody can use the public demo to hide a phishing address behind this domain.",
+        "costs": "every other link asks first: one more click for the visitor."
       }
     },
-    "apps": {
-      "heading": "Apps you can open",
-      "crazy_fingers": {
-        "text": "A typing trainer for a new keyboard. Real text to type against, live tracking of where you are, and nothing else in the way. Needs a physical keyboard.",
-        "tech": "Angular · TypeScript"
+    "proof": {
+      "1": {
+        "figure": "51 + 14",
+        "text": "unit and integration tests of the backend, the latter on real MongoDB, NATS and Valkey"
+      },
+      "2": {
+        "figure": "21 + 16",
+        "text": "contract tests of the redirect service and of the interface"
+      },
+      "3": {
+        "figure": "12",
+        "text": "HTTP checks against the whole production stack, started in CI"
+      },
+      "4": {
+        "figure": "1.5 ms",
+        "text": "median answer of a redirect on one connection, measured on a laptop in September 2026"
       }
     },
-    "earlier": {
-      "heading": "Earlier work",
-      "resume": {
-        "name": "First résumé site",
-        "text": "The site I built at the end of a front-end course in 2020, hand-written and hand-animated. Kept as it was then: what it says about me is of that time. It is where this started.",
-        "tech": "HTML · SASS · Gulp"
+    "missing": "Every stateful service is a single node, tracing is left out to stay inside the memory budget, and the interface is in English only."
+  },
+  "family_tree": {
+    "title": "Family Tree — Albert Luppol",
+    "description": "A genealogy application with a 3D time tower: what was chosen, what it buys and what it costs.",
+    "lede": "A genealogy application for keeping a large extended family straight. The demo holds the family of the rulers of Russia: 114 people, every date taken from published sources.",
+    "decision": {
+      "1": {
+        "title": "Dates the way genealogists write them",
+        "buys": "a date such as “about 1815” is stored as written and never contradicts “1809”.",
+        "costs": "every rule compares the earliest and the latest possible day instead of two plain dates."
       },
-      "beetroot": {
-        "name": "Front-end coursework",
-        "text": "Every exercise from the Beetroot Academy front-end course, indexed lesson by lesson — layout, grid, animation, forms, AJAX, and three exams.",
-        "tech": "HTML · CSS · JavaScript"
+      "2": {
+        "title": "The same few queries for any size of family",
+        "buys": "the family is read with four queries for the cards and three for the tower, and a tree of 5,000 people answers in under a second.",
+        "costs": "the browser computes the layout of both views itself."
+      },
+      "3": {
+        "title": "Kinship rules that know nothing about Django",
+        "buys": "the rules, such as no loops of ancestry, are plain Python and are tested without a server or a database.",
+        "costs": "every table exists three times: as an entity, a mapper and a model."
       }
-    }
+    },
+    "proof": {
+      "1": {
+        "figure": "≥ 90%",
+        "text": "of the backend’s lines and branches covered by tests, or the build fails"
+      },
+      "2": {
+        "figure": "30 s",
+        "text": "at most to import a file of 5,000 people, held by a test"
+      },
+      "3": {
+        "figure": "Chromium",
+        "text": "a real browser walks the app end to end on every push"
+      },
+      "4": {
+        "figure": "114",
+        "text": "people in the demo family, each with a listed source"
+      }
+    },
+    "missing": "GEDCOM import and export are switched off on the live demo for now. Sources and citations, places with maps and undo are not built yet."
+  },
+  "life_balance": {
+    "title": "Life Balance — Albert Luppol",
+    "description": "A weekly planner with clean architecture that the build enforces: what was chosen, what it buys and what it costs.",
+    "lede": "A weekly planner built on Stephen Covey’s The 7 Habits of Highly Effective People: weeks are planned from long-term values and life roles, not from a to-do list.",
+    "decision": {
+      "1": {
+        "title": "Layers are modules, not folders",
+        "buys": "a module cannot compile against an outer one, and ArchUnit fails the build if a class breaks the layering.",
+        "costs": "five modules and their build logic for an app of this size."
+      },
+      "2": {
+        "title": "Transactions are added from the outside",
+        "buys": "the use cases stay free of framework code: a command gets a read-write transaction, a query a read-only one.",
+        "costs": "every use case is wired by hand in one place."
+      },
+      "3": {
+        "title": "Every guest gets a planner of their own",
+        "buys": "visitors never see each other’s changes.",
+        "costs": "the copies have to be limited: each new visit removes the oldest beyond 500, and all of them are wiped every night."
+      }
+    },
+    "proof": {
+      "1": {
+        "figure": "≥ 90%",
+        "text": "of the lines of every module covered by tests, or the build fails"
+      },
+      "2": {
+        "figure": "≥ 85%",
+        "text": "of deliberately broken code caught by the tests of the two inner layers"
+      },
+      "3": {
+        "figure": "PostgreSQL",
+        "text": "integration tests run against a real database, not a substitute"
+      },
+      "4": {
+        "figure": "0",
+        "text": "compiler warnings allowed"
+      }
+    },
+    "missing": "The interface is in English only."
+  },
+  "platform": {
+    "title": "The platform under the demos — Albert Luppol",
+    "description": "One server, one sign-in, releases from GitHub and restored backups under three demo apps.",
+    "lede": "Life Balance, NanoLink and Family Tree run on one rented server and share one sign-in. This is what they stand on: the web server at the door, the sign-in server, a gateway in front of each app, the release path and the backups.",
+    "heading": "The platform under the demos",
+    "diagram": {
+      "label": "A visitor reaches Caddy, the one public door. Caddy passes sign-in to Keycloak and every app request to that app’s own gateway.",
+      "visitor": "Visitor",
+      "door": "one public door",
+      "sign_in": "one sign-in",
+      "gateway": "Gateway"
+    },
+    "decision": {
+      "1": {
+        "title": "A gateway in front of every app, and the app checks again",
+        "buys": "no network path leads to an app around the sign-in, and the app does not trust the gateway: it verifies every token itself.",
+        "costs": "every app brings its own gateway and session store."
+      },
+      "2": {
+        "title": "Only a tested build reaches the server",
+        "buys": "images are built once, tested as a whole stack and delivered by digest; if a release does not become healthy, the previous one comes back by itself.",
+        "costs": "a one-line fix takes the same path as a big release."
+      },
+      "3": {
+        "title": "One server instead of two",
+        "buys": "there is one machine to secure, update and watch.",
+        "costs": "if it is lost, the demos are down until the backups are restored."
+      }
+    },
+    "proof": {
+      "1": {
+        "figure": "Every night",
+        "text": "the databases are encrypted on the server and copied off-site, where the server cannot delete them"
+      },
+      "2": {
+        "figure": "Every month",
+        "text": "the newest backups are restored into throwaway containers and checked"
+      },
+      "3": {
+        "figure": "24/7",
+        "text": "an outside service checks the sign-in server and the three apps"
+      },
+      "4": {
+        "figure": "0",
+        "text": "processes as root in the apps: a release that has one is refused"
+      }
+    },
+    "missing": "There is no second server, and no one-time codes: passkeys take their place. The platform’s own code is private; the release workflows are public in each app’s repository."
   },
   "privacy": {
     "title": "Privacy — Albert Luppol",

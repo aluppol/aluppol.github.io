@@ -18,14 +18,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="wide">
 <a class="skip-link" href="#content">Перейти к содержанию</a>
 
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/ru/">Albert Luppol</a>
     <nav aria-label="Основная навигация">
-      <a href="/ru/projects/">Проекты</a>
+      <a href="/ru/#projects">Проекты</a>
+      <a href="/ru/#work">Работа</a>
       <a href="https://github.com/aluppol">GitHub</a>
       <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
     </nav>
@@ -42,14 +43,110 @@
     <div class="wrap">
       <h1>Исследователь автономных систем,<br>инженер-программист.</h1>
       <p class="lede">Я разрабатываю платформу данных в Fusion Anesthesia Solutions и изучаю машинное обучение в Georgia Tech (MSCS). Событийно-ориентированный приём данных, отдельный парсер для каждого источника, правила, которые сами открывают и закрывают свои задачи. Python · PyTorch · FastAPI.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/ru/projects/">Посмотреть проекты</a>
-        <a class="btn" href="mailto:albert.y.luppol@gmail.com">Написать мне</a>
-      </div>
     </div>
   </div>
 
-  <section id="about">
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="visually-hidden">Проекты</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="figure">
+            <svg class="diagram" viewBox="0 0 640 402" role="img" aria-label="Создание ссылки идёт из браузера в шлюз, очередь, обработчик и MongoDB. Переход по ссылке идёт в сервис переходов: он читает сначала кеш, а если там пусто или кеш недоступен, то MongoDB.">
+              <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z"/></marker></defs>
+              <text class="path-name" x="20" y="36">Создать ссылку</text>
+              <g><rect x="20" y="52" width="132" height="54" rx="8"/><text x="86" y="85">Браузер</text></g>
+              <g class="key-node"><rect x="196" y="52" width="132" height="54" rx="8"/><text x="262" y="75">Шлюз</text><text class="note" x="262" y="94">FastAPI</text></g>
+              <g><rect x="372" y="52" width="132" height="54" rx="8"/><text x="438" y="75">Очередь</text><text class="note" x="438" y="94">NATS JetStream</text></g>
+              <g class="key-node"><rect x="372" y="162" width="132" height="54" rx="8"/><text x="438" y="185">Обработчик</text><text class="note" x="438" y="204">пачками по 100</text></g>
+              <text class="path-name" x="20" y="292">Перейти по ссылке</text>
+              <g><rect x="20" y="308" width="132" height="54" rx="8"/><text x="86" y="341">Посетитель</text></g>
+              <g class="key-node"><rect x="196" y="308" width="132" height="54" rx="8"/><text x="262" y="331">Переходы</text><text class="note" x="262" y="350">Fastify</text></g>
+              <g><rect x="372" y="308" width="132" height="54" rx="8"/><text x="438" y="331">Кеш</text><text class="note" x="438" y="350">Valkey</text></g>
+              <g><rect x="524" y="222" width="100" height="60" rx="8"/><text x="574" y="258">MongoDB</text></g>
+              <text class="note" x="390" y="244">нет в кеше, или кеш недоступен</text>
+              <path d="M152 79H192" marker-end="url(#arrow)"/>
+              <path d="M328 79H368" marker-end="url(#arrow)"/>
+              <path d="M438 106V158" marker-end="url(#arrow)"/>
+              <path d="M504 189H574V218" marker-end="url(#arrow)"/>
+              <path d="M152 335H192" marker-end="url(#arrow)"/>
+              <path d="M328 335H368" marker-end="url(#arrow)"/>
+              <path d="M262 308V254H520" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+          <div>
+            <h3><a href="/ru/nanolink/">NanoLink</a></h3>
+            <p class="proves">Распределённая система в 1,25 ГБ памяти</p>
+            <p>Сокращатель ссылок, построенный как небольшая распределённая система: FastAPI-шлюз ставит каждую ссылку, которую создаёт пользователь, в очередь NATS JetStream, пакетный обработчик записывает их в MongoDB, а отдельный Fastify-сервис обслуживает переходы по коротким ссылкам.</p>
+            <p class="tech">FastAPI · Fastify · MongoDB · NATS · Valkey</p>
+            <div class="project-links"><a class="btn btn-primary" href="https://nanolink.luppol.com/?lang=ru">Демо без регистрации</a> <a href="/ru/nanolink/">Как устроено</a> <a href="https://github.com/aluppol/nanolink">Код</a></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="figure">
+            <img src="/img/family-tree.jpg" width="1170" height="735" alt="Башня времени: семья Романовых в 3D, одно кольцо на полвека" loading="lazy">
+          </div>
+          <div>
+            <h3><a href="/ru/family-tree/">Family Tree</a></h3>
+            <p class="proves">Продукт целиком: от 3D-вида до правил родства</p>
+            <p>Генеалогическое приложение, чтобы не запутаться в большой родне: 3D-башня времени всей семьи, даты так, как их пишут в генеалогии, и интерфейс на английском, русском и сербском.</p>
+            <p class="tech">React · three.js · Django · Postgres</p>
+            <div class="project-links"><a class="btn btn-primary" href="https://familytree.luppol.com/?lang=ru">Демо без регистрации</a> <a href="/ru/family-tree/">Как устроено</a> <a href="https://github.com/aluppol/family-tree">Код</a></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="figure">
+            <img src="/img/life-balance.jpg" width="1170" height="735" alt="Неделя в планировщике: сначала главное, с отметками о сделанном" loading="lazy">
+          </div>
+          <div>
+            <h3><a href="/ru/life-balance/">Life Balance</a></h3>
+            <p class="proves">Чистая архитектура, которую держит сборка</p>
+            <p>Планировщик, который выстраивает цели и недельные планы вокруг долгосрочных ценностей и жизненных ролей, а не вокруг списка дел. Слои — отдельные модули Gradle, их сторожит ArchUnit, тесты и пороги покрытия прогоняет CI.</p>
+            <p class="tech">Java 21 · Spring Boot · Postgres · React</p>
+            <div class="project-links"><a class="btn btn-primary" href="https://lifebalance.luppol.com/?lang=ru">Демо без регистрации</a> <a href="/ru/life-balance/">Как устроено</a> <a href="https://github.com/aluppol/life_balance">Код</a></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="figure">
+            <svg class="diagram" viewBox="0 -27 648 407" role="img" aria-label="Посетитель попадает на Caddy, единственный вход снаружи. Caddy передаёт вход в Keycloak, а запросы к приложению — в его собственный шлюз.">
+              <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z"/></marker></defs>
+              <g><rect x="16" y="174" width="120" height="54" rx="8"/><text x="76" y="207">Посетитель</text></g>
+              <g class="key-node"><rect x="180" y="174" width="144" height="54" rx="8"/><text x="252" y="197">Caddy</text><text class="note" x="252" y="216">единственный вход</text></g>
+              <g class="key-node"><rect x="368" y="28" width="132" height="54" rx="8"/><text x="434" y="51">Keycloak</text><text class="note" x="434" y="70">единый вход</text></g>
+              <g><rect x="368" y="118" width="112" height="54" rx="8"/><text x="424" y="151">Шлюз</text></g>
+              <g><rect x="368" y="194" width="112" height="54" rx="8"/><text x="424" y="227">Шлюз</text></g>
+              <g><rect x="368" y="270" width="112" height="54" rx="8"/><text x="424" y="303">Шлюз</text></g>
+              <g><rect x="516" y="118" width="116" height="54" rx="8"/><text x="574" y="151">NanoLink</text></g>
+              <g><rect x="516" y="194" width="116" height="54" rx="8"/><text x="574" y="227">Family Tree</text></g>
+              <g><rect x="516" y="270" width="116" height="54" rx="8"/><text x="574" y="303">Life Balance</text></g>
+              <path d="M136 201H176" marker-end="url(#arrow)"/>
+              <path d="M324 186H342V55H364" marker-end="url(#arrow)"/>
+              <path d="M324 194H350V145H364" marker-end="url(#arrow)"/>
+              <path d="M324 208H350V221H364" marker-end="url(#arrow)"/>
+              <path d="M324 216H342V297H364" marker-end="url(#arrow)"/>
+              <path d="M480 145H512" marker-end="url(#arrow)"/>
+              <path d="M480 221H512" marker-end="url(#arrow)"/>
+              <path d="M480 297H512" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+          <div>
+            <h3><a href="/ru/platform/">Платформа под ними</a></h3>
+            <p class="proves">Единый вход, релизы и резервные копии на одном сервере</p>
+            <p>Life Balance, NanoLink и Family Tree работают на одном арендованном сервере с единым входом. Перед каждым приложением стоит свой шлюз, релиз доходит с GitHub до сервера без ручного входа на него, а резервные копии проверяются восстановлением.</p>
+            <p class="tech">Caddy · Keycloak · oauth2-proxy · Docker · GitHub Actions</p>
+            <div class="project-links"><a href="/ru/platform/">Как устроено</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
     <div class="wrap">
       <h2>Чем я занимаюсь</h2>
       <div class="prose">
@@ -63,32 +160,12 @@
     </div>
   </section>
 
-  <section id="selected">
+  <section id="also">
     <div class="wrap">
-      <h2>Избранные работы</h2>
-      <div class="grid">
-
-        <article class="card">
-          <h3><a href="https://github.com/aluppol/life_balance">Life Balance</a></h3>
-          <p>Планировщик, который выстраивает цели и недельные планы вокруг долгосрочных ценностей и жизненных ролей, а не вокруг списка дел. Сервис на Spring Boot поверх Postgres, упакован в контейнеры; тесты и покрытие прогоняет CI.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">Java 21 · Spring Boot · Postgres</span></div>
-          <div class="card-links"><a href="https://lifebalance.luppol.com/?lang=ru">Демо</a> <a href="https://github.com/aluppol/life_balance">Исходный код</a></div>
-        </article>
-
-        <article class="card">
-          <h3><a href="/crazy-fingers/">Crazy Fingers</a></h3>
-          <p>Клавиатурный тренажёр, чтобы привыкнуть к новой клавиатуре: настоящий текст, точность в реальном времени, без аккаунта и без церемоний. Работает целиком в браузере. Нужна физическая клавиатура.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">Angular · TypeScript</span></div>
-          <div class="card-links"><a href="/crazy-fingers/">Открыть приложение</a> <a href="https://github.com/aluppol/crazy-fingers">Исходный код</a></div>
-        </article>
-
-        <article class="card">
-          <h3><a href="https://github.com/aluppol/nanolink">Nanolink</a></h3>
-          <p>Сокращатель ссылок, построенный как небольшая распределённая система: FastAPI-шлюз ставит каждую ссылку, которую создаёт пользователь, в очередь NATS JetStream, пакетный обработчик записывает их в MongoDB, а отдельный Fastify-сервис обслуживает переходы по коротким ссылкам.</p>
-          <div class="meta"><span class="pill pill-live">Онлайн</span><span class="tech">FastAPI · Fastify · MongoDB · NATS</span></div>
-          <div class="card-links"><a href="https://nanolink.luppol.com/?lang=ru">Демо</a> <a href="https://github.com/aluppol/nanolink">Исходный код</a></div>
-        </article>
-
+      <h2>Ещё здесь</h2>
+      <div class="also">
+        <p><strong>Crazy Fingers</strong> <span>Клавиатурный тренажёр, чтобы привыкнуть к новой клавиатуре. Открывается сразу, без аккаунта. Нужна физическая клавиатура.</span> <a href="/crazy-fingers/">Открыть приложение</a></p>
+        <p><strong>Img to Speech</strong> <span>В работе: превращает PDF отсканированной книги в структурированный текст. Этап синтеза речи написан, но пока не подключён.</span> <a href="https://github.com/aluppol/img_to_speech">Код</a></p>
       </div>
     </div>
   </section>
@@ -108,7 +185,7 @@
 <footer class="wrap">
   <span>© 2026 Albert Luppol</span>
   <nav aria-label="Навигация в подвале">
-    <a href="/ru/projects/">Проекты</a>
+    <a href="/ru/#projects">Проекты</a>
     <a href="https://github.com/aluppol">GitHub</a>
     <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
     <a href="/ru/privacy/">Конфиденциальность</a>

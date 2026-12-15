@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{platform.title}}</title>
+<meta name="description" content="{{platform.description}}">
+<meta property="og:title" content="{{platform.title}}">
+<meta property="og:description" content="{{platform.description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:image" content="{{@origin}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{@url}}">
+{{@alternates}}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="wide">
+<a class="skip-link" href="#content">{{site.a11y.skip}}</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{{@prefix}}/">{{site.brand}}</a>
+    <nav aria-label="{{site.a11y.main_nav}}">
+      <a href="{{@prefix}}/#projects">{{site.nav.projects}}</a>
+      <a href="{{@prefix}}/#work">{{site.nav.work}}</a>
+      <a href="https://github.com/aluppol">{{site.nav.github}}</a>
+      <a href="https://www.linkedin.com/in/aluppol">{{site.nav.linkedin}}</a>
+    </nav>
+    {{@switcher}}
+  </div>
+</header>
+
+<main id="content">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>{{platform.heading}}</h1>
+      <p class="lede">{{platform.lede}}</p>
+      <div class="project-links"><a href="https://github.com/aluppol/nanolink/tree/main/.github/workflows">{{site.link.workflows}}</a> <a href="{{@prefix}}/#projects">{{site.link.all_projects}}</a></div>
+    </div>
+  </div>
+
+  <section id="picture">
+    <div class="wrap">
+      <div class="figure figure-large">
+        <svg class="diagram" viewBox="0 -27 648 407" role="img" aria-label="{{platform.diagram.label}}">
+          <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z"/></marker></defs>
+          <g><rect x="16" y="174" width="120" height="54" rx="8"/><text x="76" y="207">{{platform.diagram.visitor}}</text></g>
+          <g class="key-node"><rect x="180" y="174" width="144" height="54" rx="8"/><text x="252" y="197">Caddy</text><text class="note" x="252" y="216">{{platform.diagram.door}}</text></g>
+          <g class="key-node"><rect x="368" y="28" width="132" height="54" rx="8"/><text x="434" y="51">Keycloak</text><text class="note" x="434" y="70">{{platform.diagram.sign_in}}</text></g>
+          <g><rect x="368" y="118" width="112" height="54" rx="8"/><text x="424" y="151">{{platform.diagram.gateway}}</text></g>
+          <g><rect x="368" y="194" width="112" height="54" rx="8"/><text x="424" y="227">{{platform.diagram.gateway}}</text></g>
+          <g><rect x="368" y="270" width="112" height="54" rx="8"/><text x="424" y="303">{{platform.diagram.gateway}}</text></g>
+          <g><rect x="516" y="118" width="116" height="54" rx="8"/><text x="574" y="151">NanoLink</text></g>
+          <g><rect x="516" y="194" width="116" height="54" rx="8"/><text x="574" y="227">Family Tree</text></g>
+          <g><rect x="516" y="270" width="116" height="54" rx="8"/><text x="574" y="303">Life Balance</text></g>
+          <path d="M136 201H176" marker-end="url(#arrow)"/>
+          <path d="M324 186H342V55H364" marker-end="url(#arrow)"/>
+          <path d="M324 194H350V145H364" marker-end="url(#arrow)"/>
+          <path d="M324 208H350V221H364" marker-end="url(#arrow)"/>
+          <path d="M324 216H342V297H364" marker-end="url(#arrow)"/>
+          <path d="M480 145H512" marker-end="url(#arrow)"/>
+          <path d="M480 221H512" marker-end="url(#arrow)"/>
+          <path d="M480 297H512" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <h2>{{project.decisions}}</h2>
+      <div class="decisions">
+        <div>
+          <h3>{{platform.decision.1.title}}</h3>
+          <p><strong>{{project.buys}}</strong> {{platform.decision.1.buys}}</p>
+          <p><strong>{{project.costs}}</strong> {{platform.decision.1.costs}}</p>
+        </div>
+        <div>
+          <h3>{{platform.decision.2.title}}</h3>
+          <p><strong>{{project.buys}}</strong> {{platform.decision.2.buys}}</p>
+          <p><strong>{{project.costs}}</strong> {{platform.decision.2.costs}}</p>
+        </div>
+        <div>
+          <h3>{{platform.decision.3.title}}</h3>
+          <p><strong>{{project.buys}}</strong> {{platform.decision.3.buys}}</p>
+          <p><strong>{{project.costs}}</strong> {{platform.decision.3.costs}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2>{{project.proof}}</h2>
+      <div class="proof">
+        <p><strong>{{platform.proof.1.figure}}</strong> {{platform.proof.1.text}}</p>
+        <p><strong>{{platform.proof.2.figure}}</strong> {{platform.proof.2.text}}</p>
+        <p><strong>{{platform.proof.3.figure}}</strong> {{platform.proof.3.text}}</p>
+        <p><strong>{{platform.proof.4.figure}}</strong> {{platform.proof.4.text}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="missing">
+    <div class="wrap">
+      <h2>{{project.missing}}</h2>
+      <div class="prose"><p>{{platform.missing}}</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>{{site.copyright}}</span>
+  <nav aria-label="{{site.a11y.footer_nav}}">
+    <a href="{{@prefix}}/#projects">{{site.nav.projects}}</a>
+    <a href="https://github.com/aluppol">{{site.nav.github}}</a>
+    <a href="https://www.linkedin.com/in/aluppol">{{site.nav.linkedin}}</a>
+    <a href="{{@prefix}}/privacy/">{{site.nav.privacy}}</a>
+  </nav>
+</footer>
+
+</body>
+</html>

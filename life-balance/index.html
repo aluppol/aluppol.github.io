@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Balance — Albert Luppol</title>
+<meta name="description" content="A weekly planner with clean architecture that the build enforces: what was chosen, what it buys and what it costs.">
+<meta property="og:title" content="Life Balance — Albert Luppol">
+<meta property="og:description" content="A weekly planner with clean architecture that the build enforces: what was chosen, what it buys and what it costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albert.luppol.com/life-balance/">
+<meta property="og:image" content="https://albert.luppol.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://albert.luppol.com/life-balance/">
+<link rel="alternate" hreflang="en" href="https://albert.luppol.com/life-balance/">
+<link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/life-balance/">
+<link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/life-balance/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="wide">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">Albert Luppol</a>
+    <nav aria-label="Main">
+      <a href="/#projects">Projects</a>
+      <a href="/#work">Work</a>
+      <a href="https://github.com/aluppol">GitHub</a>
+      <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="/life-balance/" hreflang="en" lang="en" title="English" aria-current="true"><svg class="flag" viewBox="0 0 39 26" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h39v26H0z"/><path fill="#b22234" d="M0 0h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0z"/><path fill="#3c3b6e" d="M0 0h19.76v14H0z"/><defs><path id="flag-us-s" fill="#fff" d="M0-.8l.47 1.447-1.231-.894h1.522l-1.231.894z"/><g id="flag-us-r6"><use href="#flag-us-s" x="1.647"/><use href="#flag-us-s" x="4.94"/><use href="#flag-us-s" x="8.233"/><use href="#flag-us-s" x="11.527"/><use href="#flag-us-s" x="14.82"/><use href="#flag-us-s" x="18.113"/></g><g id="flag-us-r5"><use href="#flag-us-s" x="3.293"/><use href="#flag-us-s" x="6.587"/><use href="#flag-us-s" x="9.88"/><use href="#flag-us-s" x="13.173"/><use href="#flag-us-s" x="16.467"/></g></defs><use href="#flag-us-r6" y="1.4"/><use href="#flag-us-r5" y="2.8"/><use href="#flag-us-r6" y="4.2"/><use href="#flag-us-r5" y="5.6"/><use href="#flag-us-r6" y="7"/><use href="#flag-us-r5" y="8.4"/><use href="#flag-us-r6" y="9.8"/><use href="#flag-us-r5" y="11.2"/><use href="#flag-us-r6" y="12.6"/></svg><span class="visually-hidden">English</span></a>
+      <a href="/ru/life-balance/" hreflang="ru" lang="ru" title="Русский"><svg class="flag" viewBox="0 0 9 6" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h9v2H0z"/><path fill="#0039a6" d="M0 2h9v2H0z"/><path fill="#d52b1e" d="M0 4h9v2H0z"/></svg><span class="visually-hidden">Русский</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Life Balance</h1>
+      <p class="lede">A weekly planner built on Stephen Covey’s The 7 Habits of Highly Effective People: weeks are planned from long-term values and life roles, not from a to-do list.</p>
+      <div class="project-links"><a class="btn btn-primary" href="https://lifebalance.luppol.com/">Demo as a guest</a> <a href="https://github.com/aluppol/life_balance">Code</a> <a href="/#projects">All projects</a></div>
+    </div>
+  </div>
+
+  <section id="picture">
+    <div class="wrap">
+      <div class="figure figure-large">
+        <img src="/img/life-balance.jpg" width="1170" height="735" alt="The week view: the big rocks first, with check-offs">
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <h2>Three decisions and their price</h2>
+      <div class="decisions">
+        <div>
+          <h3>Layers are modules, not folders</h3>
+          <p><strong>Buys:</strong> a module cannot compile against an outer one, and ArchUnit fails the build if a class breaks the layering.</p>
+          <p><strong>Costs:</strong> five modules and their build logic for an app of this size.</p>
+        </div>
+        <div>
+          <h3>Transactions are added from the outside</h3>
+          <p><strong>Buys:</strong> the use cases stay free of framework code: a command gets a read-write transaction, a query a read-only one.</p>
+          <p><strong>Costs:</strong> every use case is wired by hand in one place.</p>
+        </div>
+        <div>
+          <h3>Every guest gets a planner of their own</h3>
+          <p><strong>Buys:</strong> visitors never see each other’s changes.</p>
+          <p><strong>Costs:</strong> the copies have to be limited: each new visit removes the oldest beyond 500, and all of them are wiped every night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2>How it is proved</h2>
+      <div class="proof">
+        <p><strong>≥ 90%</strong> of the lines of every module covered by tests, or the build fails</p>
+        <p><strong>≥ 85%</strong> of deliberately broken code caught by the tests of the two inner layers</p>
+        <p><strong>PostgreSQL</strong> integration tests run against a real database, not a substitute</p>
+        <p><strong>0</strong> compiler warnings allowed</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="missing">
+    <div class="wrap">
+      <h2>What is not there</h2>
+      <div class="prose"><p>The interface is in English only.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Albert Luppol</span>
+  <nav aria-label="Footer">
+    <a href="/#projects">Projects</a>
+    <a href="https://github.com/aluppol">GitHub</a>
+    <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+</footer>
+
+</body>
+</html>

@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://albert.luppol.com/family-tree/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/family-tree/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/family-tree/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/family-tree/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/ru/family-tree/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/family-tree/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/family-tree/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/family-tree/"/>
+  </url>
+  <url>
     <loc>https://albert.luppol.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/"/>
@@ -11,6 +23,42 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/life-balance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/life-balance/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/life-balance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/life-balance/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/ru/life-balance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/life-balance/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/life-balance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/life-balance/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/nanolink/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/nanolink/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/nanolink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/nanolink/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/ru/nanolink/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/nanolink/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/nanolink/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/nanolink/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/platform/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/platform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/platform/"/>
+  </url>
+  <url>
+    <loc>https://albert.luppol.com/ru/platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://albert.luppol.com/platform/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/platform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/platform/"/>
   </url>
   <url>
     <loc>https://albert.luppol.com/privacy/</loc>

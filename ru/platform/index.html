@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платформа под демо — Albert Luppol</title>
+<meta name="description" content="Один сервер, единый вход, релизы с GitHub и проверенные восстановлением копии под тремя демо-приложениями.">
+<meta property="og:title" content="Платформа под демо — Albert Luppol">
+<meta property="og:description" content="Один сервер, единый вход, релизы с GitHub и проверенные восстановлением копии под тремя демо-приложениями.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://albert.luppol.com/ru/platform/">
+<meta property="og:image" content="https://albert.luppol.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://albert.luppol.com/ru/platform/">
+<link rel="alternate" hreflang="en" href="https://albert.luppol.com/platform/">
+<link rel="alternate" hreflang="ru" href="https://albert.luppol.com/ru/platform/">
+<link rel="alternate" hreflang="x-default" href="https://albert.luppol.com/platform/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="wide">
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/ru/">Albert Luppol</a>
+    <nav aria-label="Основная навигация">
+      <a href="/ru/#projects">Проекты</a>
+      <a href="/ru/#work">Работа</a>
+      <a href="https://github.com/aluppol">GitHub</a>
+      <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    </nav>
+    <nav class="lang" aria-label="Язык">
+      <a href="/platform/" hreflang="en" lang="en" title="English"><svg class="flag" viewBox="0 0 39 26" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h39v26H0z"/><path fill="#b22234" d="M0 0h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0zm0 4h39v2H0z"/><path fill="#3c3b6e" d="M0 0h19.76v14H0z"/><defs><path id="flag-us-s" fill="#fff" d="M0-.8l.47 1.447-1.231-.894h1.522l-1.231.894z"/><g id="flag-us-r6"><use href="#flag-us-s" x="1.647"/><use href="#flag-us-s" x="4.94"/><use href="#flag-us-s" x="8.233"/><use href="#flag-us-s" x="11.527"/><use href="#flag-us-s" x="14.82"/><use href="#flag-us-s" x="18.113"/></g><g id="flag-us-r5"><use href="#flag-us-s" x="3.293"/><use href="#flag-us-s" x="6.587"/><use href="#flag-us-s" x="9.88"/><use href="#flag-us-s" x="13.173"/><use href="#flag-us-s" x="16.467"/></g></defs><use href="#flag-us-r6" y="1.4"/><use href="#flag-us-r5" y="2.8"/><use href="#flag-us-r6" y="4.2"/><use href="#flag-us-r5" y="5.6"/><use href="#flag-us-r6" y="7"/><use href="#flag-us-r5" y="8.4"/><use href="#flag-us-r6" y="9.8"/><use href="#flag-us-r5" y="11.2"/><use href="#flag-us-r6" y="12.6"/></svg><span class="visually-hidden">English</span></a>
+      <a href="/ru/platform/" hreflang="ru" lang="ru" title="Русский" aria-current="true"><svg class="flag" viewBox="0 0 9 6" width="24" height="16" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h9v2H0z"/><path fill="#0039a6" d="M0 2h9v2H0z"/><path fill="#d52b1e" d="M0 4h9v2H0z"/></svg><span class="visually-hidden">Русский</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Платформа под демо</h1>
+      <p class="lede">Life Balance, NanoLink и Family Tree работают на одном арендованном сервере с единым входом. Вот на чём они стоят: веб-сервер на входе, сервер авторизации, шлюз перед каждым приложением, путь релиза и резервные копии.</p>
+      <div class="project-links"><a href="https://github.com/aluppol/nanolink/tree/main/.github/workflows">Процессы релиза</a> <a href="/ru/#projects">Все проекты</a></div>
+    </div>
+  </div>
+
+  <section id="picture">
+    <div class="wrap">
+      <div class="figure figure-large">
+        <svg class="diagram" viewBox="0 -27 648 407" role="img" aria-label="Посетитель попадает на Caddy, единственный вход снаружи. Caddy передаёт вход в Keycloak, а запросы к приложению — в его собственный шлюз.">
+          <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z"/></marker></defs>
+          <g><rect x="16" y="174" width="120" height="54" rx="8"/><text x="76" y="207">Посетитель</text></g>
+          <g class="key-node"><rect x="180" y="174" width="144" height="54" rx="8"/><text x="252" y="197">Caddy</text><text class="note" x="252" y="216">единственный вход</text></g>
+          <g class="key-node"><rect x="368" y="28" width="132" height="54" rx="8"/><text x="434" y="51">Keycloak</text><text class="note" x="434" y="70">единый вход</text></g>
+          <g><rect x="368" y="118" width="112" height="54" rx="8"/><text x="424" y="151">Шлюз</text></g>
+          <g><rect x="368" y="194" width="112" height="54" rx="8"/><text x="424" y="227">Шлюз</text></g>
+          <g><rect x="368" y="270" width="112" height="54" rx="8"/><text x="424" y="303">Шлюз</text></g>
+          <g><rect x="516" y="118" width="116" height="54" rx="8"/><text x="574" y="151">NanoLink</text></g>
+          <g><rect x="516" y="194" width="116" height="54" rx="8"/><text x="574" y="227">Family Tree</text></g>
+          <g><rect x="516" y="270" width="116" height="54" rx="8"/><text x="574" y="303">Life Balance</text></g>
+          <path d="M136 201H176" marker-end="url(#arrow)"/>
+          <path d="M324 186H342V55H364" marker-end="url(#arrow)"/>
+          <path d="M324 194H350V145H364" marker-end="url(#arrow)"/>
+          <path d="M324 208H350V221H364" marker-end="url(#arrow)"/>
+          <path d="M324 216H342V297H364" marker-end="url(#arrow)"/>
+          <path d="M480 145H512" marker-end="url(#arrow)"/>
+          <path d="M480 221H512" marker-end="url(#arrow)"/>
+          <path d="M480 297H512" marker-end="url(#arrow)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <h2>Три решения и их цена</h2>
+      <div class="decisions">
+        <div>
+          <h3>Шлюз перед каждым приложением, и приложение проверяет ещё раз</h3>
+          <p><strong>Что даёт:</strong> обойти вход и попасть в приложение по сети нельзя, а приложение не верит шлюзу на слово: каждый токен оно проверяет само.</p>
+          <p><strong>Чего стоит:</strong> у каждого приложения свой шлюз и своё хранилище сессий.</p>
+        </div>
+        <div>
+          <h3>На сервер попадает только проверенная сборка</h3>
+          <p><strong>Что даёт:</strong> образы собираются один раз, проверяются всем стеком и доставляются по digest; если релиз не поднялся, предыдущий возвращается сам.</p>
+          <p><strong>Чего стоит:</strong> правка в одну строку идёт тем же путём, что и большой релиз.</p>
+        </div>
+        <div>
+          <h3>Один сервер вместо двух</h3>
+          <p><strong>Что даёт:</strong> защищать, обновлять и наблюдать нужно одну машину.</p>
+          <p><strong>Чего стоит:</strong> если она пропадёт, демо не работают, пока копии не восстановлены.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2>Чем подтверждено</h2>
+      <div class="proof">
+        <p><strong>Каждую ночь</strong> базы шифруются на сервере и уходят в стороннее хранилище, где сервер не может их удалить</p>
+        <p><strong>Каждый месяц</strong> свежие копии восстанавливаются во временных контейнерах и проверяются</p>
+        <p><strong>24/7</strong> внешний сервис проверяет сервер авторизации и три приложения</p>
+        <p><strong>0</strong> процессов с правами root в приложениях: релиз с таким процессом не принимается</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="missing">
+    <div class="wrap">
+      <h2>Чего здесь нет</h2>
+      <div class="prose"><p>Нет второго сервера и одноразовых кодов: вместо них ключи доступа (passkeys). Код самой платформы закрыт, а процессы релиза открыты в репозитории каждого приложения.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Albert Luppol</span>
+  <nav aria-label="Навигация в подвале">
+    <a href="/ru/#projects">Проекты</a>
+    <a href="https://github.com/aluppol">GitHub</a>
+    <a href="https://www.linkedin.com/in/aluppol">LinkedIn</a>
+    <a href="/ru/privacy/">Конфиденциальность</a>
+  </nav>
+</footer>
+
+</body>
+</html>
