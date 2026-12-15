@@ -1,6 +1,6 @@
 # albert.luppol.com
 
-[![ci](https://github.com/aluppol/aluppol.github.io/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aluppol/aluppol.github.io/actions/workflows/ci.yml)
+[![ci](https://github.com/aluppol/aluppol.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/aluppol/aluppol.github.io/actions/workflows/ci.yml)
 
 The source of [albert.luppol.com](https://albert.luppol.com), the personal site of Albert Luppol: a home page, a projects page and the privacy notice of the demo apps on luppol.com. English is served at the root, Russian under [`/ru/`](https://albert.luppol.com/ru/).
 
@@ -16,7 +16,7 @@ flowchart LR
     projects["crazy-fingers, resume-v0, beetroot<br/>their own repositories"] -->|"/crazy-fingers/, /resume-v0/dist/, /beetroot/index/"| github
 ```
 
-Every visible text lives in `i18n/<lang>.json`; the templates in `src/` hold the layout and `{{key}}` placeholders. `python3 build.py` turns them into static pages, which are committed, because GitHub Pages serves the repository as it is. The project sites of the same GitHub account are served under this domain from their own repositories.
+Every visible text lives in `i18n/<lang>.json`; the templates in `src/` hold the layout and `{{key}}` placeholders. `python3 build.py` turns them into static pages, `sitemap.xml` and `robots.txt`, which are committed, because GitHub Pages serves the repository as it is. GitHub Pages answers every missing address with `/404.html`. The project sites of the same GitHub account are served under this domain from their own repositories.
 
 The generator is Python 3.11 or newer with the standard library only. A pure core turns the sources into pages (strings in, strings out); two edge modules read and write the files and run the command line.
 
@@ -28,6 +28,7 @@ The generator is Python 3.11 or newer with the standard library only. A pure cor
 | `sitegen/checks.py` | the checks across the sources: same keys in every language, known variables, same links, unused keys |
 | `sitegen/pages.py` | one template in one language → one page |
 | `sitegen/blocks.py` | the generated blocks: hreflang alternates, the language switcher, its flags |
+| `sitegen/sitemap.py` | `sitemap.xml` (every page in every language, with its alternates) and `robots.txt` |
 | `sitegen/markup.py` | `**bold**`, `[links](…)`, line breaks and escaping |
 | `sitegen/settings.py` | the languages, the default language, the page variables, where the sources live |
 | `sitegen/model.py` | the plain data the core passes around and the build error |
@@ -37,10 +38,10 @@ The generator is Python 3.11 or newer with the standard library only. A pure cor
 ## Layout
 
 - **Sources:** `src/` (one template per page), `i18n/` (the texts and their editing guide), `CNAME` (the domain).
-- **Generated, committed, never edited by hand:** `index.html`, `projects/`, `privacy/` and the same pages under `ru/`.
-- **Hand-written:** `styles.css`, the one stylesheet of every page, and `sig/`, an e-mail signature page with its icons, which mail clients load by address: nothing in it is renamed or moved.
+- **Generated, committed, never edited by hand:** `index.html`, `projects/`, `privacy/`, `404.html` and the same pages under `ru/`; `sitemap.xml`, `robots.txt`.
+- **Hand-written:** `styles.css`, the one stylesheet of every page; `favicon.svg`; `og.png`, the link-preview picture, rendered once in a headless browser at 1200×630 from `preview/og.html`; and `sig/`, an e-mail signature page with its icons, which mail clients load by address: nothing in it is renamed or moved.
 - **The generator, its tests and tools:** `build.py`, `sitegen/`, `tests/`, `tools/`, `.github/workflows/ci.yml`.
-- **Not published:** `_config.yml` lists what GitHub Pages leaves out: the sources, the generator, the tests, the tools and this README.
+- **Not published:** `_config.yml` lists what GitHub Pages leaves out: the sources, the generator, the tests, the tools, `preview/` and this README.
 
 ## Change a text
 
@@ -53,12 +54,12 @@ How to write bold text, links, line breaks and references inside a text, and how
 ## Build, check, test
 
 ```bash
-python3 build.py                        # write the pages from src/ and i18n/
+python3 build.py                        # write the pages, sitemap.xml and robots.txt from src/ and i18n/
 python3 build.py --check                # exit 1 if a committed page is not what the sources produce
 python3 -m unittest discover -s tests   # contract, command-line, house-rules and layering tests
 ```
 
-Both commands of `build.py` exit with 0 when they succeed; with 1 when the build refuses the sources (the message names the file, and the key where the refusal is about one; nothing is written) or when `--check` finds a page that differs from the build, a page that is missing, or a page under `ru/` that no source produces; with 2 on an unknown argument.
+Both commands of `build.py` exit with 0 when they succeed; with 1 when the build refuses the sources (the message names the file, and the key where the refusal is about one; nothing is written) or when `--check` finds a file that differs from the build, a file that is missing, or a page under `ru/` that no source produces; with 2 on an unknown argument.
 
 The CI workflow runs the tests and `python3 build.py --check` on every push and pull request, with Python 3.11 and the newest Python 3.
 
@@ -66,7 +67,7 @@ The CI workflow runs the tests and `python3 build.py --check` on every push and 
 
 ## Rules of the site
 
-- No JavaScript and no third-party requests: a page load is the HTML and `/styles.css`.
+- No JavaScript and no third-party requests: a page load is the HTML, `/styles.css` and `/favicon.svg`.
 - System fonts; light and dark follow `prefers-color-scheme`.
 - English and Russian, with the same facts in both.
 - The code follows the repository's rules, and the tests check them: `tests/test_house_rules.py` reads every Python file for comments, docstrings, functions over 30 lines, chains of more than 3 calls inside one module (a call into another module's public function is that module's first level, and recursion adds none), functions that change one of their own arguments, boolean parameters and vague names; `tests/test_layering.py` keeps the core free of file, process and terminal access.
