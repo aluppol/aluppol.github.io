@@ -29,7 +29,8 @@
       "source": "Code",
       "open_app": "Open app",
       "workflows": "Release workflows",
-      "all_projects": "All projects"
+      "all_projects": "All projects",
+      "resume": "Résumé (PDF)"
     },
     "a11y": {
       "skip": "Skip to content",

@@ -29,7 +29,8 @@
       "source": "Код",
       "open_app": "Открыть приложение",
       "workflows": "Процессы релиза",
-      "all_projects": "Все проекты"
+      "all_projects": "Все проекты",
+      "resume": "Résumé (PDF)"
     },
     "a11y": {
       "skip": "Перейти к содержанию",
